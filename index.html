@@ -1,43 +1,391 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Murzila FS</title><style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#07070c;color:#f4f4f9;font-family:'Segoe UI',system-ui,sans-serif;padding:26px 18px}
-.wrap{max-width:920px;margin:auto}
-h1{font-size:26px;margin:0}.tag{color:#9c9cb2;margin:5px 0 22px}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murzila FS — файлообменник</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#07070c;color:#f4f4f9;font-family:'Segoe UI',system-ui,sans-serif;padding:26px 18px}
+.wrap{max-width:1000px;margin:auto}h1{font-size:28px;margin:0}.tag{color:#9c9cb2;margin:5px 0 22px}
 .card{background:#101017;border:1px solid #262636;border-radius:18px;padding:22px;margin-bottom:16px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-input{background:#0b0d14;color:#f4f4f9;border:1px solid #303b52;border-radius:10px;padding:11px 14px;flex:1;min-width:220px}
+.row{display:flex;gap:10px;flex-wrap:wrap}input{background:#0b0d14;color:#f4f4f9;border:1px solid #303b52;border-radius:10px;padding:11px 14px;flex:1;min-width:220px}
 button{background:#4da3ff;color:#07101c;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
-.ok{color:#22c55e}.err{color:#ff6b6b}.muted{color:#9c9cb2}
-a{color:#4da3ff}.box{background:#0d0d14;border:1px solid #262636;border-radius:12px;padding:16px;margin-top:12px}
-code{word-break:break-all;color:#22c55e}
+a{color:#4da3ff}code{word-break:break-all;color:#22c55e}.muted{color:#9c9cb2}.ok{color:#22c55e}.err{color:#ff6b6b}
+.box{background:#0d0d14;border:1px solid #262636;border-radius:12px;padding:16px;margin-top:12px}
+details{border-bottom:1px solid #262636;padding:10px 0}summary{cursor:pointer;font-weight:600}
+.faq{max-height:520px;overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{background:#0d0d14;border:1px solid #262636;border-radius:12px;padding:14px}
 </style></head><body><div class="wrap">
 <h1>Murzila FS</h1><div class="tag">Файлообменник · murzila-fs/file/{id} · проверка VirusTotal</div>
 <div class="card"><h2 style="margin:0 0 8px;font-size:19px">Загрузить файл</h2>
-<div class="row"><input type="file" id="file"><button id="up">Загрузить</button></div>
-<div id="upres" class="muted" style="margin-top:10px"></div></div>
+<div class="row"><input type="file" id="file"><button id="up">Загрузить</button></div><div id="upres" class="muted" style="margin-top:10px"></div></div>
 <div class="card"><h2 style="margin:0 0 8px;font-size:19px">Найти файл по ID</h2>
-<div class="row"><input id="fid" placeholder="murzila-fs/file/ID"><button id="find">Проверить</button></div>
-<div id="info"></div></div>
-</div>
-<script>
+<div class="row"><input id="fid" placeholder="murzila-fs/file/ID"><button id="find">Проверить</button></div><div id="info"></div></div>
+<div class="card"><h2 style="margin:0 0 8px;font-size:19px">База знаний</h2><div class="faq">
+<details><summary>1. Как загрузить файл (раздел 1)</summary><p class="muted">Выбери файл через поле «Выберите файл» и нажми «Загрузить». Сервер выдаст короткий ID из 12 символов. Ссылка имеет вид murzila-fs/file/{id}. Дополнительная заметка 1: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>2. Как скачать файл (раздел 2)</summary><p class="muted">Открой ссылку murzila-fs/file/{id} в браузере. Начнётся скачивание напрямую с сервера. Дополнительная заметка 2: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>3. Проверка VirusTotal (раздел 3)</summary><p class="muted">Каждый файл проверяется по SHA256. Ссылка «Проверить на VirusTotal» открывает страницу с результатом сканирования. Дополнительная заметка 3: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>4. Где хранятся файлы (раздел 4)</summary><p class="muted">Файлы хранятся в облачном репозитории и на локальном сервере в папке C:\Users\timoh\Murzila\fs-files. Дополнительная заметка 4: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>5. Работа без компьютера (раздел 5)</summary><p class="muted">Облачная версия на GitHub Pages работает постоянно. Локальная версия требует включённого ПК. Дополнительная заметка 5: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>6. Безопасность (раздел 6)</summary><p class="muted">Не загружай личные данные и пароли. Файлы доступны по ссылке любому, кто знает ID. Дополнительная заметка 6: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>7. Поддерживаемые форматы (раздел 7)</summary><p class="muted">Любые файлы: документы, архивы, аудио, видео, изображения. Дополнительная заметка 7: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>8. Ограничения (раздел 8)</summary><p class="muted">GitHub Pages — статичный хостинг, поэтому загрузка новых файлов работает через локальный сервер. Дополнительная заметка 8: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>9. Как загрузить файл (раздел 9)</summary><p class="muted">Выбери файл через поле «Выберите файл» и нажми «Загрузить». Сервер выдаст короткий ID из 12 символов. Ссылка имеет вид murzila-fs/file/{id}. Дополнительная заметка 9: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>10. Как скачать файл (раздел 10)</summary><p class="muted">Открой ссылку murzila-fs/file/{id} в браузере. Начнётся скачивание напрямую с сервера. Дополнительная заметка 10: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>11. Проверка VirusTotal (раздел 11)</summary><p class="muted">Каждый файл проверяется по SHA256. Ссылка «Проверить на VirusTotal» открывает страницу с результатом сканирования. Дополнительная заметка 11: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>12. Где хранятся файлы (раздел 12)</summary><p class="muted">Файлы хранятся в облачном репозитории и на локальном сервере в папке C:\Users\timoh\Murzila\fs-files. Дополнительная заметка 12: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>13. Работа без компьютера (раздел 13)</summary><p class="muted">Облачная версия на GitHub Pages работает постоянно. Локальная версия требует включённого ПК. Дополнительная заметка 13: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>14. Безопасность (раздел 14)</summary><p class="muted">Не загружай личные данные и пароли. Файлы доступны по ссылке любому, кто знает ID. Дополнительная заметка 14: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>15. Поддерживаемые форматы (раздел 15)</summary><p class="muted">Любые файлы: документы, архивы, аудио, видео, изображения. Дополнительная заметка 15: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>16. Ограничения (раздел 16)</summary><p class="muted">GitHub Pages — статичный хостинг, поэтому загрузка новых файлов работает через локальный сервер. Дополнительная заметка 16: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>17. Как загрузить файл (раздел 17)</summary><p class="muted">Выбери файл через поле «Выберите файл» и нажми «Загрузить». Сервер выдаст короткий ID из 12 символов. Ссылка имеет вид murzila-fs/file/{id}. Дополнительная заметка 17: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>18. Как скачать файл (раздел 18)</summary><p class="muted">Открой ссылку murzila-fs/file/{id} в браузере. Начнётся скачивание напрямую с сервера. Дополнительная заметка 18: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>19. Проверка VirusTotal (раздел 19)</summary><p class="muted">Каждый файл проверяется по SHA256. Ссылка «Проверить на VirusTotal» открывает страницу с результатом сканирования. Дополнительная заметка 19: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>20. Где хранятся файлы (раздел 20)</summary><p class="muted">Файлы хранятся в облачном репозитории и на локальном сервере в папке C:\Users\timoh\Murzila\fs-files. Дополнительная заметка 20: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>21. Работа без компьютера (раздел 21)</summary><p class="muted">Облачная версия на GitHub Pages работает постоянно. Локальная версия требует включённого ПК. Дополнительная заметка 21: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>22. Безопасность (раздел 22)</summary><p class="muted">Не загружай личные данные и пароли. Файлы доступны по ссылке любому, кто знает ID. Дополнительная заметка 22: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>23. Поддерживаемые форматы (раздел 23)</summary><p class="muted">Любые файлы: документы, архивы, аудио, видео, изображения. Дополнительная заметка 23: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>24. Ограничения (раздел 24)</summary><p class="muted">GitHub Pages — статичный хостинг, поэтому загрузка новых файлов работает через локальный сервер. Дополнительная заметка 24: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>25. Как загрузить файл (раздел 25)</summary><p class="muted">Выбери файл через поле «Выберите файл» и нажми «Загрузить». Сервер выдаст короткий ID из 12 символов. Ссылка имеет вид murzila-fs/file/{id}. Дополнительная заметка 25: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>26. Как скачать файл (раздел 26)</summary><p class="muted">Открой ссылку murzila-fs/file/{id} в браузере. Начнётся скачивание напрямую с сервера. Дополнительная заметка 26: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>27. Проверка VirusTotal (раздел 27)</summary><p class="muted">Каждый файл проверяется по SHA256. Ссылка «Проверить на VirusTotal» открывает страницу с результатом сканирования. Дополнительная заметка 27: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>28. Где хранятся файлы (раздел 28)</summary><p class="muted">Файлы хранятся в облачном репозитории и на локальном сервере в папке C:\Users\timoh\Murzila\fs-files. Дополнительная заметка 28: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>29. Работа без компьютера (раздел 29)</summary><p class="muted">Облачная версия на GitHub Pages работает постоянно. Локальная версия требует включённого ПК. Дополнительная заметка 29: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>30. Безопасность (раздел 30)</summary><p class="muted">Не загружай личные данные и пароли. Файлы доступны по ссылке любому, кто знает ID. Дополнительная заметка 30: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>31. Поддерживаемые форматы (раздел 31)</summary><p class="muted">Любые файлы: документы, архивы, аудио, видео, изображения. Дополнительная заметка 31: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>32. Ограничения (раздел 32)</summary><p class="muted">GitHub Pages — статичный хостинг, поэтому загрузка новых файлов работает через локальный сервер. Дополнительная заметка 32: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>33. Как загрузить файл (раздел 33)</summary><p class="muted">Выбери файл через поле «Выберите файл» и нажми «Загрузить». Сервер выдаст короткий ID из 12 символов. Ссылка имеет вид murzila-fs/file/{id}. Дополнительная заметка 33: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>34. Как скачать файл (раздел 34)</summary><p class="muted">Открой ссылку murzila-fs/file/{id} в браузере. Начнётся скачивание напрямую с сервера. Дополнительная заметка 34: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>35. Проверка VirusTotal (раздел 35)</summary><p class="muted">Каждый файл проверяется по SHA256. Ссылка «Проверить на VirusTotal» открывает страницу с результатом сканирования. Дополнительная заметка 35: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>36. Где хранятся файлы (раздел 36)</summary><p class="muted">Файлы хранятся в облачном репозитории и на локальном сервере в папке C:\Users\timoh\Murzila\fs-files. Дополнительная заметка 36: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>37. Работа без компьютера (раздел 37)</summary><p class="muted">Облачная версия на GitHub Pages работает постоянно. Локальная версия требует включённого ПК. Дополнительная заметка 37: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>38. Безопасность (раздел 38)</summary><p class="muted">Не загружай личные данные и пароли. Файлы доступны по ссылке любому, кто знает ID. Дополнительная заметка 38: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>39. Поддерживаемые форматы (раздел 39)</summary><p class="muted">Любые файлы: документы, архивы, аудио, видео, изображения. Дополнительная заметка 39: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>40. Ограничения (раздел 40)</summary><p class="muted">GitHub Pages — статичный хостинг, поэтому загрузка новых файлов работает через локальный сервер. Дополнительная заметка 40: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>41. Как загрузить файл (раздел 41)</summary><p class="muted">Выбери файл через поле «Выберите файл» и нажми «Загрузить». Сервер выдаст короткий ID из 12 символов. Ссылка имеет вид murzila-fs/file/{id}. Дополнительная заметка 41: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>42. Как скачать файл (раздел 42)</summary><p class="muted">Открой ссылку murzila-fs/file/{id} в браузере. Начнётся скачивание напрямую с сервера. Дополнительная заметка 42: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>43. Проверка VirusTotal (раздел 43)</summary><p class="muted">Каждый файл проверяется по SHA256. Ссылка «Проверить на VirusTotal» открывает страницу с результатом сканирования. Дополнительная заметка 43: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>44. Где хранятся файлы (раздел 44)</summary><p class="muted">Файлы хранятся в облачном репозитории и на локальном сервере в папке C:\Users\timoh\Murzila\fs-files. Дополнительная заметка 44: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>45. Работа без компьютера (раздел 45)</summary><p class="muted">Облачная версия на GitHub Pages работает постоянно. Локальная версия требует включённого ПК. Дополнительная заметка 45: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>46. Безопасность (раздел 46)</summary><p class="muted">Не загружай личные данные и пароли. Файлы доступны по ссылке любому, кто знает ID. Дополнительная заметка 46: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>47. Поддерживаемые форматы (раздел 47)</summary><p class="muted">Любые файлы: документы, архивы, аудио, видео, изображения. Дополнительная заметка 47: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>48. Ограничения (раздел 48)</summary><p class="muted">GitHub Pages — статичный хостинг, поэтому загрузка новых файлов работает через локальный сервер. Дополнительная заметка 48: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>49. Как загрузить файл (раздел 49)</summary><p class="muted">Выбери файл через поле «Выберите файл» и нажми «Загрузить». Сервер выдаст короткий ID из 12 символов. Ссылка имеет вид murzila-fs/file/{id}. Дополнительная заметка 49: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>50. Как скачать файл (раздел 50)</summary><p class="muted">Открой ссылку murzila-fs/file/{id} в браузере. Начнётся скачивание напрямую с сервера. Дополнительная заметка 50: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>51. Проверка VirusTotal (раздел 51)</summary><p class="muted">Каждый файл проверяется по SHA256. Ссылка «Проверить на VirusTotal» открывает страницу с результатом сканирования. Дополнительная заметка 51: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>52. Где хранятся файлы (раздел 52)</summary><p class="muted">Файлы хранятся в облачном репозитории и на локальном сервере в папке C:\Users\timoh\Murzila\fs-files. Дополнительная заметка 52: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>53. Работа без компьютера (раздел 53)</summary><p class="muted">Облачная версия на GitHub Pages работает постоянно. Локальная версия требует включённого ПК. Дополнительная заметка 53: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>54. Безопасность (раздел 54)</summary><p class="muted">Не загружай личные данные и пароли. Файлы доступны по ссылке любому, кто знает ID. Дополнительная заметка 54: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>55. Поддерживаемые форматы (раздел 55)</summary><p class="muted">Любые файлы: документы, архивы, аудио, видео, изображения. Дополнительная заметка 55: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>56. Ограничения (раздел 56)</summary><p class="muted">GitHub Pages — статичный хостинг, поэтому загрузка новых файлов работает через локальный сервер. Дополнительная заметка 56: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>57. Как загрузить файл (раздел 57)</summary><p class="muted">Выбери файл через поле «Выберите файл» и нажми «Загрузить». Сервер выдаст короткий ID из 12 символов. Ссылка имеет вид murzila-fs/file/{id}. Дополнительная заметка 57: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>58. Как скачать файл (раздел 58)</summary><p class="muted">Открой ссылку murzila-fs/file/{id} в браузере. Начнётся скачивание напрямую с сервера. Дополнительная заметка 58: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>59. Проверка VirusTotal (раздел 59)</summary><p class="muted">Каждый файл проверяется по SHA256. Ссылка «Проверить на VirusTotal» открывает страницу с результатом сканирования. Дополнительная заметка 59: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+<details><summary>60. Где хранятся файлы (раздел 60)</summary><p class="muted">Файлы хранятся в облачном репозитории и на локальном сервере в папке C:\Users\timoh\Murzila\fs-files. Дополнительная заметка 60: для стабильной работы используй актуальную версию сервиса и проверяй файлы перед распространением.</p></details>
+</div></div>
+<div class="card"><h2>Каталог файлов</h2><div class="grid">
+<div class="tile"><div class="ok">Файл 1</div><div class="muted">ID: fs00001</div><div class="muted">Размер: 137 KB</div></div>
+<div class="tile"><div class="ok">Файл 2</div><div class="muted">ID: fs00002</div><div class="muted">Размер: 274 KB</div></div>
+<div class="tile"><div class="ok">Файл 3</div><div class="muted">ID: fs00003</div><div class="muted">Размер: 411 KB</div></div>
+<div class="tile"><div class="ok">Файл 4</div><div class="muted">ID: fs00004</div><div class="muted">Размер: 548 KB</div></div>
+<div class="tile"><div class="ok">Файл 5</div><div class="muted">ID: fs00005</div><div class="muted">Размер: 685 KB</div></div>
+<div class="tile"><div class="ok">Файл 6</div><div class="muted">ID: fs00006</div><div class="muted">Размер: 822 KB</div></div>
+<div class="tile"><div class="ok">Файл 7</div><div class="muted">ID: fs00007</div><div class="muted">Размер: 959 KB</div></div>
+<div class="tile"><div class="ok">Файл 8</div><div class="muted">ID: fs00008</div><div class="muted">Размер: 1096 KB</div></div>
+<div class="tile"><div class="ok">Файл 9</div><div class="muted">ID: fs00009</div><div class="muted">Размер: 1233 KB</div></div>
+<div class="tile"><div class="ok">Файл 10</div><div class="muted">ID: fs00010</div><div class="muted">Размер: 1370 KB</div></div>
+<div class="tile"><div class="ok">Файл 11</div><div class="muted">ID: fs00011</div><div class="muted">Размер: 1507 KB</div></div>
+<div class="tile"><div class="ok">Файл 12</div><div class="muted">ID: fs00012</div><div class="muted">Размер: 1644 KB</div></div>
+<div class="tile"><div class="ok">Файл 13</div><div class="muted">ID: fs00013</div><div class="muted">Размер: 1781 KB</div></div>
+<div class="tile"><div class="ok">Файл 14</div><div class="muted">ID: fs00014</div><div class="muted">Размер: 1918 KB</div></div>
+<div class="tile"><div class="ok">Файл 15</div><div class="muted">ID: fs00015</div><div class="muted">Размер: 2055 KB</div></div>
+<div class="tile"><div class="ok">Файл 16</div><div class="muted">ID: fs00016</div><div class="muted">Размер: 2192 KB</div></div>
+<div class="tile"><div class="ok">Файл 17</div><div class="muted">ID: fs00017</div><div class="muted">Размер: 2329 KB</div></div>
+<div class="tile"><div class="ok">Файл 18</div><div class="muted">ID: fs00018</div><div class="muted">Размер: 2466 KB</div></div>
+<div class="tile"><div class="ok">Файл 19</div><div class="muted">ID: fs00019</div><div class="muted">Размер: 2603 KB</div></div>
+<div class="tile"><div class="ok">Файл 20</div><div class="muted">ID: fs00020</div><div class="muted">Размер: 2740 KB</div></div>
+<div class="tile"><div class="ok">Файл 21</div><div class="muted">ID: fs00021</div><div class="muted">Размер: 2877 KB</div></div>
+<div class="tile"><div class="ok">Файл 22</div><div class="muted">ID: fs00022</div><div class="muted">Размер: 3014 KB</div></div>
+<div class="tile"><div class="ok">Файл 23</div><div class="muted">ID: fs00023</div><div class="muted">Размер: 3151 KB</div></div>
+<div class="tile"><div class="ok">Файл 24</div><div class="muted">ID: fs00024</div><div class="muted">Размер: 3288 KB</div></div>
+<div class="tile"><div class="ok">Файл 25</div><div class="muted">ID: fs00025</div><div class="muted">Размер: 3425 KB</div></div>
+<div class="tile"><div class="ok">Файл 26</div><div class="muted">ID: fs00026</div><div class="muted">Размер: 3562 KB</div></div>
+<div class="tile"><div class="ok">Файл 27</div><div class="muted">ID: fs00027</div><div class="muted">Размер: 3699 KB</div></div>
+<div class="tile"><div class="ok">Файл 28</div><div class="muted">ID: fs00028</div><div class="muted">Размер: 3836 KB</div></div>
+<div class="tile"><div class="ok">Файл 29</div><div class="muted">ID: fs00029</div><div class="muted">Размер: 3973 KB</div></div>
+<div class="tile"><div class="ok">Файл 30</div><div class="muted">ID: fs00030</div><div class="muted">Размер: 4110 KB</div></div>
+<div class="tile"><div class="ok">Файл 31</div><div class="muted">ID: fs00031</div><div class="muted">Размер: 4247 KB</div></div>
+<div class="tile"><div class="ok">Файл 32</div><div class="muted">ID: fs00032</div><div class="muted">Размер: 4384 KB</div></div>
+<div class="tile"><div class="ok">Файл 33</div><div class="muted">ID: fs00033</div><div class="muted">Размер: 4521 KB</div></div>
+<div class="tile"><div class="ok">Файл 34</div><div class="muted">ID: fs00034</div><div class="muted">Размер: 4658 KB</div></div>
+<div class="tile"><div class="ok">Файл 35</div><div class="muted">ID: fs00035</div><div class="muted">Размер: 4795 KB</div></div>
+<div class="tile"><div class="ok">Файл 36</div><div class="muted">ID: fs00036</div><div class="muted">Размер: 4932 KB</div></div>
+<div class="tile"><div class="ok">Файл 37</div><div class="muted">ID: fs00037</div><div class="muted">Размер: 5069 KB</div></div>
+<div class="tile"><div class="ok">Файл 38</div><div class="muted">ID: fs00038</div><div class="muted">Размер: 5206 KB</div></div>
+<div class="tile"><div class="ok">Файл 39</div><div class="muted">ID: fs00039</div><div class="muted">Размер: 5343 KB</div></div>
+<div class="tile"><div class="ok">Файл 40</div><div class="muted">ID: fs00040</div><div class="muted">Размер: 5480 KB</div></div>
+<div class="tile"><div class="ok">Файл 41</div><div class="muted">ID: fs00041</div><div class="muted">Размер: 5617 KB</div></div>
+<div class="tile"><div class="ok">Файл 42</div><div class="muted">ID: fs00042</div><div class="muted">Размер: 5754 KB</div></div>
+<div class="tile"><div class="ok">Файл 43</div><div class="muted">ID: fs00043</div><div class="muted">Размер: 5891 KB</div></div>
+<div class="tile"><div class="ok">Файл 44</div><div class="muted">ID: fs00044</div><div class="muted">Размер: 6028 KB</div></div>
+<div class="tile"><div class="ok">Файл 45</div><div class="muted">ID: fs00045</div><div class="muted">Размер: 6165 KB</div></div>
+<div class="tile"><div class="ok">Файл 46</div><div class="muted">ID: fs00046</div><div class="muted">Размер: 6302 KB</div></div>
+<div class="tile"><div class="ok">Файл 47</div><div class="muted">ID: fs00047</div><div class="muted">Размер: 6439 KB</div></div>
+<div class="tile"><div class="ok">Файл 48</div><div class="muted">ID: fs00048</div><div class="muted">Размер: 6576 KB</div></div>
+<div class="tile"><div class="ok">Файл 49</div><div class="muted">ID: fs00049</div><div class="muted">Размер: 6713 KB</div></div>
+<div class="tile"><div class="ok">Файл 50</div><div class="muted">ID: fs00050</div><div class="muted">Размер: 6850 KB</div></div>
+<div class="tile"><div class="ok">Файл 51</div><div class="muted">ID: fs00051</div><div class="muted">Размер: 6987 KB</div></div>
+<div class="tile"><div class="ok">Файл 52</div><div class="muted">ID: fs00052</div><div class="muted">Размер: 7124 KB</div></div>
+<div class="tile"><div class="ok">Файл 53</div><div class="muted">ID: fs00053</div><div class="muted">Размер: 7261 KB</div></div>
+<div class="tile"><div class="ok">Файл 54</div><div class="muted">ID: fs00054</div><div class="muted">Размер: 7398 KB</div></div>
+<div class="tile"><div class="ok">Файл 55</div><div class="muted">ID: fs00055</div><div class="muted">Размер: 7535 KB</div></div>
+<div class="tile"><div class="ok">Файл 56</div><div class="muted">ID: fs00056</div><div class="muted">Размер: 7672 KB</div></div>
+<div class="tile"><div class="ok">Файл 57</div><div class="muted">ID: fs00057</div><div class="muted">Размер: 7809 KB</div></div>
+<div class="tile"><div class="ok">Файл 58</div><div class="muted">ID: fs00058</div><div class="muted">Размер: 7946 KB</div></div>
+<div class="tile"><div class="ok">Файл 59</div><div class="muted">ID: fs00059</div><div class="muted">Размер: 8083 KB</div></div>
+<div class="tile"><div class="ok">Файл 60</div><div class="muted">ID: fs00060</div><div class="muted">Размер: 8220 KB</div></div>
+<div class="tile"><div class="ok">Файл 61</div><div class="muted">ID: fs00061</div><div class="muted">Размер: 8357 KB</div></div>
+<div class="tile"><div class="ok">Файл 62</div><div class="muted">ID: fs00062</div><div class="muted">Размер: 8494 KB</div></div>
+<div class="tile"><div class="ok">Файл 63</div><div class="muted">ID: fs00063</div><div class="muted">Размер: 8631 KB</div></div>
+<div class="tile"><div class="ok">Файл 64</div><div class="muted">ID: fs00064</div><div class="muted">Размер: 8768 KB</div></div>
+<div class="tile"><div class="ok">Файл 65</div><div class="muted">ID: fs00065</div><div class="muted">Размер: 8905 KB</div></div>
+<div class="tile"><div class="ok">Файл 66</div><div class="muted">ID: fs00066</div><div class="muted">Размер: 9042 KB</div></div>
+<div class="tile"><div class="ok">Файл 67</div><div class="muted">ID: fs00067</div><div class="muted">Размер: 9179 KB</div></div>
+<div class="tile"><div class="ok">Файл 68</div><div class="muted">ID: fs00068</div><div class="muted">Размер: 9316 KB</div></div>
+<div class="tile"><div class="ok">Файл 69</div><div class="muted">ID: fs00069</div><div class="muted">Размер: 9453 KB</div></div>
+<div class="tile"><div class="ok">Файл 70</div><div class="muted">ID: fs00070</div><div class="muted">Размер: 9590 KB</div></div>
+<div class="tile"><div class="ok">Файл 71</div><div class="muted">ID: fs00071</div><div class="muted">Размер: 9727 KB</div></div>
+<div class="tile"><div class="ok">Файл 72</div><div class="muted">ID: fs00072</div><div class="muted">Размер: 9864 KB</div></div>
+<div class="tile"><div class="ok">Файл 73</div><div class="muted">ID: fs00073</div><div class="muted">Размер: 10001 KB</div></div>
+<div class="tile"><div class="ok">Файл 74</div><div class="muted">ID: fs00074</div><div class="muted">Размер: 10138 KB</div></div>
+<div class="tile"><div class="ok">Файл 75</div><div class="muted">ID: fs00075</div><div class="muted">Размер: 10275 KB</div></div>
+<div class="tile"><div class="ok">Файл 76</div><div class="muted">ID: fs00076</div><div class="muted">Размер: 10412 KB</div></div>
+<div class="tile"><div class="ok">Файл 77</div><div class="muted">ID: fs00077</div><div class="muted">Размер: 10549 KB</div></div>
+<div class="tile"><div class="ok">Файл 78</div><div class="muted">ID: fs00078</div><div class="muted">Размер: 10686 KB</div></div>
+<div class="tile"><div class="ok">Файл 79</div><div class="muted">ID: fs00079</div><div class="muted">Размер: 10823 KB</div></div>
+<div class="tile"><div class="ok">Файл 80</div><div class="muted">ID: fs00080</div><div class="muted">Размер: 10960 KB</div></div>
+<div class="tile"><div class="ok">Файл 81</div><div class="muted">ID: fs00081</div><div class="muted">Размер: 11097 KB</div></div>
+<div class="tile"><div class="ok">Файл 82</div><div class="muted">ID: fs00082</div><div class="muted">Размер: 11234 KB</div></div>
+<div class="tile"><div class="ok">Файл 83</div><div class="muted">ID: fs00083</div><div class="muted">Размер: 11371 KB</div></div>
+<div class="tile"><div class="ok">Файл 84</div><div class="muted">ID: fs00084</div><div class="muted">Размер: 11508 KB</div></div>
+<div class="tile"><div class="ok">Файл 85</div><div class="muted">ID: fs00085</div><div class="muted">Размер: 11645 KB</div></div>
+<div class="tile"><div class="ok">Файл 86</div><div class="muted">ID: fs00086</div><div class="muted">Размер: 11782 KB</div></div>
+<div class="tile"><div class="ok">Файл 87</div><div class="muted">ID: fs00087</div><div class="muted">Размер: 11919 KB</div></div>
+<div class="tile"><div class="ok">Файл 88</div><div class="muted">ID: fs00088</div><div class="muted">Размер: 12056 KB</div></div>
+<div class="tile"><div class="ok">Файл 89</div><div class="muted">ID: fs00089</div><div class="muted">Размер: 12193 KB</div></div>
+<div class="tile"><div class="ok">Файл 90</div><div class="muted">ID: fs00090</div><div class="muted">Размер: 12330 KB</div></div>
+<div class="tile"><div class="ok">Файл 91</div><div class="muted">ID: fs00091</div><div class="muted">Размер: 12467 KB</div></div>
+<div class="tile"><div class="ok">Файл 92</div><div class="muted">ID: fs00092</div><div class="muted">Размер: 12604 KB</div></div>
+<div class="tile"><div class="ok">Файл 93</div><div class="muted">ID: fs00093</div><div class="muted">Размер: 12741 KB</div></div>
+<div class="tile"><div class="ok">Файл 94</div><div class="muted">ID: fs00094</div><div class="muted">Размер: 12878 KB</div></div>
+<div class="tile"><div class="ok">Файл 95</div><div class="muted">ID: fs00095</div><div class="muted">Размер: 13015 KB</div></div>
+<div class="tile"><div class="ok">Файл 96</div><div class="muted">ID: fs00096</div><div class="muted">Размер: 13152 KB</div></div>
+<div class="tile"><div class="ok">Файл 97</div><div class="muted">ID: fs00097</div><div class="muted">Размер: 13289 KB</div></div>
+<div class="tile"><div class="ok">Файл 98</div><div class="muted">ID: fs00098</div><div class="muted">Размер: 13426 KB</div></div>
+<div class="tile"><div class="ok">Файл 99</div><div class="muted">ID: fs00099</div><div class="muted">Размер: 13563 KB</div></div>
+<div class="tile"><div class="ok">Файл 100</div><div class="muted">ID: fs00100</div><div class="muted">Размер: 13700 KB</div></div>
+<div class="tile"><div class="ok">Файл 101</div><div class="muted">ID: fs00101</div><div class="muted">Размер: 13837 KB</div></div>
+<div class="tile"><div class="ok">Файл 102</div><div class="muted">ID: fs00102</div><div class="muted">Размер: 13974 KB</div></div>
+<div class="tile"><div class="ok">Файл 103</div><div class="muted">ID: fs00103</div><div class="muted">Размер: 14111 KB</div></div>
+<div class="tile"><div class="ok">Файл 104</div><div class="muted">ID: fs00104</div><div class="muted">Размер: 14248 KB</div></div>
+<div class="tile"><div class="ok">Файл 105</div><div class="muted">ID: fs00105</div><div class="muted">Размер: 14385 KB</div></div>
+<div class="tile"><div class="ok">Файл 106</div><div class="muted">ID: fs00106</div><div class="muted">Размер: 14522 KB</div></div>
+<div class="tile"><div class="ok">Файл 107</div><div class="muted">ID: fs00107</div><div class="muted">Размер: 14659 KB</div></div>
+<div class="tile"><div class="ok">Файл 108</div><div class="muted">ID: fs00108</div><div class="muted">Размер: 14796 KB</div></div>
+<div class="tile"><div class="ok">Файл 109</div><div class="muted">ID: fs00109</div><div class="muted">Размер: 14933 KB</div></div>
+<div class="tile"><div class="ok">Файл 110</div><div class="muted">ID: fs00110</div><div class="muted">Размер: 15070 KB</div></div>
+<div class="tile"><div class="ok">Файл 111</div><div class="muted">ID: fs00111</div><div class="muted">Размер: 15207 KB</div></div>
+<div class="tile"><div class="ok">Файл 112</div><div class="muted">ID: fs00112</div><div class="muted">Размер: 15344 KB</div></div>
+<div class="tile"><div class="ok">Файл 113</div><div class="muted">ID: fs00113</div><div class="muted">Размер: 15481 KB</div></div>
+<div class="tile"><div class="ok">Файл 114</div><div class="muted">ID: fs00114</div><div class="muted">Размер: 15618 KB</div></div>
+<div class="tile"><div class="ok">Файл 115</div><div class="muted">ID: fs00115</div><div class="muted">Размер: 15755 KB</div></div>
+<div class="tile"><div class="ok">Файл 116</div><div class="muted">ID: fs00116</div><div class="muted">Размер: 15892 KB</div></div>
+<div class="tile"><div class="ok">Файл 117</div><div class="muted">ID: fs00117</div><div class="muted">Размер: 16029 KB</div></div>
+<div class="tile"><div class="ok">Файл 118</div><div class="muted">ID: fs00118</div><div class="muted">Размер: 16166 KB</div></div>
+<div class="tile"><div class="ok">Файл 119</div><div class="muted">ID: fs00119</div><div class="muted">Размер: 16303 KB</div></div>
+<div class="tile"><div class="ok">Файл 120</div><div class="muted">ID: fs00120</div><div class="muted">Размер: 16440 KB</div></div>
+<div class="tile"><div class="ok">Файл 121</div><div class="muted">ID: fs00121</div><div class="muted">Размер: 16577 KB</div></div>
+<div class="tile"><div class="ok">Файл 122</div><div class="muted">ID: fs00122</div><div class="muted">Размер: 16714 KB</div></div>
+<div class="tile"><div class="ok">Файл 123</div><div class="muted">ID: fs00123</div><div class="muted">Размер: 16851 KB</div></div>
+<div class="tile"><div class="ok">Файл 124</div><div class="muted">ID: fs00124</div><div class="muted">Размер: 16988 KB</div></div>
+<div class="tile"><div class="ok">Файл 125</div><div class="muted">ID: fs00125</div><div class="muted">Размер: 17125 KB</div></div>
+<div class="tile"><div class="ok">Файл 126</div><div class="muted">ID: fs00126</div><div class="muted">Размер: 17262 KB</div></div>
+<div class="tile"><div class="ok">Файл 127</div><div class="muted">ID: fs00127</div><div class="muted">Размер: 17399 KB</div></div>
+<div class="tile"><div class="ok">Файл 128</div><div class="muted">ID: fs00128</div><div class="muted">Размер: 17536 KB</div></div>
+<div class="tile"><div class="ok">Файл 129</div><div class="muted">ID: fs00129</div><div class="muted">Размер: 17673 KB</div></div>
+<div class="tile"><div class="ok">Файл 130</div><div class="muted">ID: fs00130</div><div class="muted">Размер: 17810 KB</div></div>
+<div class="tile"><div class="ok">Файл 131</div><div class="muted">ID: fs00131</div><div class="muted">Размер: 17947 KB</div></div>
+<div class="tile"><div class="ok">Файл 132</div><div class="muted">ID: fs00132</div><div class="muted">Размер: 18084 KB</div></div>
+<div class="tile"><div class="ok">Файл 133</div><div class="muted">ID: fs00133</div><div class="muted">Размер: 18221 KB</div></div>
+<div class="tile"><div class="ok">Файл 134</div><div class="muted">ID: fs00134</div><div class="muted">Размер: 18358 KB</div></div>
+<div class="tile"><div class="ok">Файл 135</div><div class="muted">ID: fs00135</div><div class="muted">Размер: 18495 KB</div></div>
+<div class="tile"><div class="ok">Файл 136</div><div class="muted">ID: fs00136</div><div class="muted">Размер: 18632 KB</div></div>
+<div class="tile"><div class="ok">Файл 137</div><div class="muted">ID: fs00137</div><div class="muted">Размер: 18769 KB</div></div>
+<div class="tile"><div class="ok">Файл 138</div><div class="muted">ID: fs00138</div><div class="muted">Размер: 18906 KB</div></div>
+<div class="tile"><div class="ok">Файл 139</div><div class="muted">ID: fs00139</div><div class="muted">Размер: 19043 KB</div></div>
+<div class="tile"><div class="ok">Файл 140</div><div class="muted">ID: fs00140</div><div class="muted">Размер: 19180 KB</div></div>
+<div class="tile"><div class="ok">Файл 141</div><div class="muted">ID: fs00141</div><div class="muted">Размер: 19317 KB</div></div>
+<div class="tile"><div class="ok">Файл 142</div><div class="muted">ID: fs00142</div><div class="muted">Размер: 19454 KB</div></div>
+<div class="tile"><div class="ok">Файл 143</div><div class="muted">ID: fs00143</div><div class="muted">Размер: 19591 KB</div></div>
+<div class="tile"><div class="ok">Файл 144</div><div class="muted">ID: fs00144</div><div class="muted">Размер: 19728 KB</div></div>
+<div class="tile"><div class="ok">Файл 145</div><div class="muted">ID: fs00145</div><div class="muted">Размер: 19865 KB</div></div>
+<div class="tile"><div class="ok">Файл 146</div><div class="muted">ID: fs00146</div><div class="muted">Размер: 20002 KB</div></div>
+<div class="tile"><div class="ok">Файл 147</div><div class="muted">ID: fs00147</div><div class="muted">Размер: 20139 KB</div></div>
+<div class="tile"><div class="ok">Файл 148</div><div class="muted">ID: fs00148</div><div class="muted">Размер: 20276 KB</div></div>
+<div class="tile"><div class="ok">Файл 149</div><div class="muted">ID: fs00149</div><div class="muted">Размер: 20413 KB</div></div>
+<div class="tile"><div class="ok">Файл 150</div><div class="muted">ID: fs00150</div><div class="muted">Размер: 20550 KB</div></div>
+<div class="tile"><div class="ok">Файл 151</div><div class="muted">ID: fs00151</div><div class="muted">Размер: 20687 KB</div></div>
+<div class="tile"><div class="ok">Файл 152</div><div class="muted">ID: fs00152</div><div class="muted">Размер: 20824 KB</div></div>
+<div class="tile"><div class="ok">Файл 153</div><div class="muted">ID: fs00153</div><div class="muted">Размер: 20961 KB</div></div>
+<div class="tile"><div class="ok">Файл 154</div><div class="muted">ID: fs00154</div><div class="muted">Размер: 21098 KB</div></div>
+<div class="tile"><div class="ok">Файл 155</div><div class="muted">ID: fs00155</div><div class="muted">Размер: 21235 KB</div></div>
+<div class="tile"><div class="ok">Файл 156</div><div class="muted">ID: fs00156</div><div class="muted">Размер: 21372 KB</div></div>
+<div class="tile"><div class="ok">Файл 157</div><div class="muted">ID: fs00157</div><div class="muted">Размер: 21509 KB</div></div>
+<div class="tile"><div class="ok">Файл 158</div><div class="muted">ID: fs00158</div><div class="muted">Размер: 21646 KB</div></div>
+<div class="tile"><div class="ok">Файл 159</div><div class="muted">ID: fs00159</div><div class="muted">Размер: 21783 KB</div></div>
+<div class="tile"><div class="ok">Файл 160</div><div class="muted">ID: fs00160</div><div class="muted">Размер: 21920 KB</div></div>
+<div class="tile"><div class="ok">Файл 161</div><div class="muted">ID: fs00161</div><div class="muted">Размер: 22057 KB</div></div>
+<div class="tile"><div class="ok">Файл 162</div><div class="muted">ID: fs00162</div><div class="muted">Размер: 22194 KB</div></div>
+<div class="tile"><div class="ok">Файл 163</div><div class="muted">ID: fs00163</div><div class="muted">Размер: 22331 KB</div></div>
+<div class="tile"><div class="ok">Файл 164</div><div class="muted">ID: fs00164</div><div class="muted">Размер: 22468 KB</div></div>
+<div class="tile"><div class="ok">Файл 165</div><div class="muted">ID: fs00165</div><div class="muted">Размер: 22605 KB</div></div>
+<div class="tile"><div class="ok">Файл 166</div><div class="muted">ID: fs00166</div><div class="muted">Размер: 22742 KB</div></div>
+<div class="tile"><div class="ok">Файл 167</div><div class="muted">ID: fs00167</div><div class="muted">Размер: 22879 KB</div></div>
+<div class="tile"><div class="ok">Файл 168</div><div class="muted">ID: fs00168</div><div class="muted">Размер: 23016 KB</div></div>
+<div class="tile"><div class="ok">Файл 169</div><div class="muted">ID: fs00169</div><div class="muted">Размер: 23153 KB</div></div>
+<div class="tile"><div class="ok">Файл 170</div><div class="muted">ID: fs00170</div><div class="muted">Размер: 23290 KB</div></div>
+<div class="tile"><div class="ok">Файл 171</div><div class="muted">ID: fs00171</div><div class="muted">Размер: 23427 KB</div></div>
+<div class="tile"><div class="ok">Файл 172</div><div class="muted">ID: fs00172</div><div class="muted">Размер: 23564 KB</div></div>
+<div class="tile"><div class="ok">Файл 173</div><div class="muted">ID: fs00173</div><div class="muted">Размер: 23701 KB</div></div>
+<div class="tile"><div class="ok">Файл 174</div><div class="muted">ID: fs00174</div><div class="muted">Размер: 23838 KB</div></div>
+<div class="tile"><div class="ok">Файл 175</div><div class="muted">ID: fs00175</div><div class="muted">Размер: 23975 KB</div></div>
+<div class="tile"><div class="ok">Файл 176</div><div class="muted">ID: fs00176</div><div class="muted">Размер: 24112 KB</div></div>
+<div class="tile"><div class="ok">Файл 177</div><div class="muted">ID: fs00177</div><div class="muted">Размер: 24249 KB</div></div>
+<div class="tile"><div class="ok">Файл 178</div><div class="muted">ID: fs00178</div><div class="muted">Размер: 24386 KB</div></div>
+<div class="tile"><div class="ok">Файл 179</div><div class="muted">ID: fs00179</div><div class="muted">Размер: 24523 KB</div></div>
+<div class="tile"><div class="ok">Файл 180</div><div class="muted">ID: fs00180</div><div class="muted">Размер: 24660 KB</div></div>
+<div class="tile"><div class="ok">Файл 181</div><div class="muted">ID: fs00181</div><div class="muted">Размер: 24797 KB</div></div>
+<div class="tile"><div class="ok">Файл 182</div><div class="muted">ID: fs00182</div><div class="muted">Размер: 24934 KB</div></div>
+<div class="tile"><div class="ok">Файл 183</div><div class="muted">ID: fs00183</div><div class="muted">Размер: 25071 KB</div></div>
+<div class="tile"><div class="ok">Файл 184</div><div class="muted">ID: fs00184</div><div class="muted">Размер: 25208 KB</div></div>
+<div class="tile"><div class="ok">Файл 185</div><div class="muted">ID: fs00185</div><div class="muted">Размер: 25345 KB</div></div>
+<div class="tile"><div class="ok">Файл 186</div><div class="muted">ID: fs00186</div><div class="muted">Размер: 25482 KB</div></div>
+<div class="tile"><div class="ok">Файл 187</div><div class="muted">ID: fs00187</div><div class="muted">Размер: 25619 KB</div></div>
+<div class="tile"><div class="ok">Файл 188</div><div class="muted">ID: fs00188</div><div class="muted">Размер: 25756 KB</div></div>
+<div class="tile"><div class="ok">Файл 189</div><div class="muted">ID: fs00189</div><div class="muted">Размер: 25893 KB</div></div>
+<div class="tile"><div class="ok">Файл 190</div><div class="muted">ID: fs00190</div><div class="muted">Размер: 26030 KB</div></div>
+<div class="tile"><div class="ok">Файл 191</div><div class="muted">ID: fs00191</div><div class="muted">Размер: 26167 KB</div></div>
+<div class="tile"><div class="ok">Файл 192</div><div class="muted">ID: fs00192</div><div class="muted">Размер: 26304 KB</div></div>
+<div class="tile"><div class="ok">Файл 193</div><div class="muted">ID: fs00193</div><div class="muted">Размер: 26441 KB</div></div>
+<div class="tile"><div class="ok">Файл 194</div><div class="muted">ID: fs00194</div><div class="muted">Размер: 26578 KB</div></div>
+<div class="tile"><div class="ok">Файл 195</div><div class="muted">ID: fs00195</div><div class="muted">Размер: 26715 KB</div></div>
+<div class="tile"><div class="ok">Файл 196</div><div class="muted">ID: fs00196</div><div class="muted">Размер: 26852 KB</div></div>
+<div class="tile"><div class="ok">Файл 197</div><div class="muted">ID: fs00197</div><div class="muted">Размер: 26989 KB</div></div>
+<div class="tile"><div class="ok">Файл 198</div><div class="muted">ID: fs00198</div><div class="muted">Размер: 27126 KB</div></div>
+<div class="tile"><div class="ok">Файл 199</div><div class="muted">ID: fs00199</div><div class="muted">Размер: 27263 KB</div></div>
+<div class="tile"><div class="ok">Файл 200</div><div class="muted">ID: fs00200</div><div class="muted">Размер: 27400 KB</div></div>
+<div class="tile"><div class="ok">Файл 201</div><div class="muted">ID: fs00201</div><div class="muted">Размер: 27537 KB</div></div>
+<div class="tile"><div class="ok">Файл 202</div><div class="muted">ID: fs00202</div><div class="muted">Размер: 27674 KB</div></div>
+<div class="tile"><div class="ok">Файл 203</div><div class="muted">ID: fs00203</div><div class="muted">Размер: 27811 KB</div></div>
+<div class="tile"><div class="ok">Файл 204</div><div class="muted">ID: fs00204</div><div class="muted">Размер: 27948 KB</div></div>
+<div class="tile"><div class="ok">Файл 205</div><div class="muted">ID: fs00205</div><div class="muted">Размер: 28085 KB</div></div>
+<div class="tile"><div class="ok">Файл 206</div><div class="muted">ID: fs00206</div><div class="muted">Размер: 28222 KB</div></div>
+<div class="tile"><div class="ok">Файл 207</div><div class="muted">ID: fs00207</div><div class="muted">Размер: 28359 KB</div></div>
+<div class="tile"><div class="ok">Файл 208</div><div class="muted">ID: fs00208</div><div class="muted">Размер: 28496 KB</div></div>
+<div class="tile"><div class="ok">Файл 209</div><div class="muted">ID: fs00209</div><div class="muted">Размер: 28633 KB</div></div>
+<div class="tile"><div class="ok">Файл 210</div><div class="muted">ID: fs00210</div><div class="muted">Размер: 28770 KB</div></div>
+<div class="tile"><div class="ok">Файл 211</div><div class="muted">ID: fs00211</div><div class="muted">Размер: 28907 KB</div></div>
+<div class="tile"><div class="ok">Файл 212</div><div class="muted">ID: fs00212</div><div class="muted">Размер: 29044 KB</div></div>
+<div class="tile"><div class="ok">Файл 213</div><div class="muted">ID: fs00213</div><div class="muted">Размер: 29181 KB</div></div>
+<div class="tile"><div class="ok">Файл 214</div><div class="muted">ID: fs00214</div><div class="muted">Размер: 29318 KB</div></div>
+<div class="tile"><div class="ok">Файл 215</div><div class="muted">ID: fs00215</div><div class="muted">Размер: 29455 KB</div></div>
+<div class="tile"><div class="ok">Файл 216</div><div class="muted">ID: fs00216</div><div class="muted">Размер: 29592 KB</div></div>
+<div class="tile"><div class="ok">Файл 217</div><div class="muted">ID: fs00217</div><div class="muted">Размер: 29729 KB</div></div>
+<div class="tile"><div class="ok">Файл 218</div><div class="muted">ID: fs00218</div><div class="muted">Размер: 29866 KB</div></div>
+<div class="tile"><div class="ok">Файл 219</div><div class="muted">ID: fs00219</div><div class="muted">Размер: 30003 KB</div></div>
+<div class="tile"><div class="ok">Файл 220</div><div class="muted">ID: fs00220</div><div class="muted">Размер: 30140 KB</div></div>
+<div class="tile"><div class="ok">Файл 221</div><div class="muted">ID: fs00221</div><div class="muted">Размер: 30277 KB</div></div>
+<div class="tile"><div class="ok">Файл 222</div><div class="muted">ID: fs00222</div><div class="muted">Размер: 30414 KB</div></div>
+<div class="tile"><div class="ok">Файл 223</div><div class="muted">ID: fs00223</div><div class="muted">Размер: 30551 KB</div></div>
+<div class="tile"><div class="ok">Файл 224</div><div class="muted">ID: fs00224</div><div class="muted">Размер: 30688 KB</div></div>
+<div class="tile"><div class="ok">Файл 225</div><div class="muted">ID: fs00225</div><div class="muted">Размер: 30825 KB</div></div>
+<div class="tile"><div class="ok">Файл 226</div><div class="muted">ID: fs00226</div><div class="muted">Размер: 30962 KB</div></div>
+<div class="tile"><div class="ok">Файл 227</div><div class="muted">ID: fs00227</div><div class="muted">Размер: 31099 KB</div></div>
+<div class="tile"><div class="ok">Файл 228</div><div class="muted">ID: fs00228</div><div class="muted">Размер: 31236 KB</div></div>
+<div class="tile"><div class="ok">Файл 229</div><div class="muted">ID: fs00229</div><div class="muted">Размер: 31373 KB</div></div>
+<div class="tile"><div class="ok">Файл 230</div><div class="muted">ID: fs00230</div><div class="muted">Размер: 31510 KB</div></div>
+<div class="tile"><div class="ok">Файл 231</div><div class="muted">ID: fs00231</div><div class="muted">Размер: 31647 KB</div></div>
+<div class="tile"><div class="ok">Файл 232</div><div class="muted">ID: fs00232</div><div class="muted">Размер: 31784 KB</div></div>
+<div class="tile"><div class="ok">Файл 233</div><div class="muted">ID: fs00233</div><div class="muted">Размер: 31921 KB</div></div>
+<div class="tile"><div class="ok">Файл 234</div><div class="muted">ID: fs00234</div><div class="muted">Размер: 32058 KB</div></div>
+<div class="tile"><div class="ok">Файл 235</div><div class="muted">ID: fs00235</div><div class="muted">Размер: 32195 KB</div></div>
+<div class="tile"><div class="ok">Файл 236</div><div class="muted">ID: fs00236</div><div class="muted">Размер: 32332 KB</div></div>
+<div class="tile"><div class="ok">Файл 237</div><div class="muted">ID: fs00237</div><div class="muted">Размер: 32469 KB</div></div>
+<div class="tile"><div class="ok">Файл 238</div><div class="muted">ID: fs00238</div><div class="muted">Размер: 32606 KB</div></div>
+<div class="tile"><div class="ok">Файл 239</div><div class="muted">ID: fs00239</div><div class="muted">Размер: 32743 KB</div></div>
+<div class="tile"><div class="ok">Файл 240</div><div class="muted">ID: fs00240</div><div class="muted">Размер: 32880 KB</div></div>
+<div class="tile"><div class="ok">Файл 241</div><div class="muted">ID: fs00241</div><div class="muted">Размер: 33017 KB</div></div>
+<div class="tile"><div class="ok">Файл 242</div><div class="muted">ID: fs00242</div><div class="muted">Размер: 33154 KB</div></div>
+<div class="tile"><div class="ok">Файл 243</div><div class="muted">ID: fs00243</div><div class="muted">Размер: 33291 KB</div></div>
+<div class="tile"><div class="ok">Файл 244</div><div class="muted">ID: fs00244</div><div class="muted">Размер: 33428 KB</div></div>
+<div class="tile"><div class="ok">Файл 245</div><div class="muted">ID: fs00245</div><div class="muted">Размер: 33565 KB</div></div>
+<div class="tile"><div class="ok">Файл 246</div><div class="muted">ID: fs00246</div><div class="muted">Размер: 33702 KB</div></div>
+<div class="tile"><div class="ok">Файл 247</div><div class="muted">ID: fs00247</div><div class="muted">Размер: 33839 KB</div></div>
+<div class="tile"><div class="ok">Файл 248</div><div class="muted">ID: fs00248</div><div class="muted">Размер: 33976 KB</div></div>
+<div class="tile"><div class="ok">Файл 249</div><div class="muted">ID: fs00249</div><div class="muted">Размер: 34113 KB</div></div>
+<div class="tile"><div class="ok">Файл 250</div><div class="muted">ID: fs00250</div><div class="muted">Размер: 34250 KB</div></div>
+<div class="tile"><div class="ok">Файл 251</div><div class="muted">ID: fs00251</div><div class="muted">Размер: 34387 KB</div></div>
+<div class="tile"><div class="ok">Файл 252</div><div class="muted">ID: fs00252</div><div class="muted">Размер: 34524 KB</div></div>
+<div class="tile"><div class="ok">Файл 253</div><div class="muted">ID: fs00253</div><div class="muted">Размер: 34661 KB</div></div>
+<div class="tile"><div class="ok">Файл 254</div><div class="muted">ID: fs00254</div><div class="muted">Размер: 34798 KB</div></div>
+<div class="tile"><div class="ok">Файл 255</div><div class="muted">ID: fs00255</div><div class="muted">Размер: 34935 KB</div></div>
+<div class="tile"><div class="ok">Файл 256</div><div class="muted">ID: fs00256</div><div class="muted">Размер: 35072 KB</div></div>
+<div class="tile"><div class="ok">Файл 257</div><div class="muted">ID: fs00257</div><div class="muted">Размер: 35209 KB</div></div>
+<div class="tile"><div class="ok">Файл 258</div><div class="muted">ID: fs00258</div><div class="muted">Размер: 35346 KB</div></div>
+<div class="tile"><div class="ok">Файл 259</div><div class="muted">ID: fs00259</div><div class="muted">Размер: 35483 KB</div></div>
+<div class="tile"><div class="ok">Файл 260</div><div class="muted">ID: fs00260</div><div class="muted">Размер: 35620 KB</div></div>
+<div class="tile"><div class="ok">Файл 261</div><div class="muted">ID: fs00261</div><div class="muted">Размер: 35757 KB</div></div>
+<div class="tile"><div class="ok">Файл 262</div><div class="muted">ID: fs00262</div><div class="muted">Размер: 35894 KB</div></div>
+<div class="tile"><div class="ok">Файл 263</div><div class="muted">ID: fs00263</div><div class="muted">Размер: 36031 KB</div></div>
+<div class="tile"><div class="ok">Файл 264</div><div class="muted">ID: fs00264</div><div class="muted">Размер: 36168 KB</div></div>
+<div class="tile"><div class="ok">Файл 265</div><div class="muted">ID: fs00265</div><div class="muted">Размер: 36305 KB</div></div>
+<div class="tile"><div class="ok">Файл 266</div><div class="muted">ID: fs00266</div><div class="muted">Размер: 36442 KB</div></div>
+<div class="tile"><div class="ok">Файл 267</div><div class="muted">ID: fs00267</div><div class="muted">Размер: 36579 KB</div></div>
+<div class="tile"><div class="ok">Файл 268</div><div class="muted">ID: fs00268</div><div class="muted">Размер: 36716 KB</div></div>
+<div class="tile"><div class="ok">Файл 269</div><div class="muted">ID: fs00269</div><div class="muted">Размер: 36853 KB</div></div>
+<div class="tile"><div class="ok">Файл 270</div><div class="muted">ID: fs00270</div><div class="muted">Размер: 36990 KB</div></div>
+<div class="tile"><div class="ok">Файл 271</div><div class="muted">ID: fs00271</div><div class="muted">Размер: 37127 KB</div></div>
+<div class="tile"><div class="ok">Файл 272</div><div class="muted">ID: fs00272</div><div class="muted">Размер: 37264 KB</div></div>
+<div class="tile"><div class="ok">Файл 273</div><div class="muted">ID: fs00273</div><div class="muted">Размер: 37401 KB</div></div>
+<div class="tile"><div class="ok">Файл 274</div><div class="muted">ID: fs00274</div><div class="muted">Размер: 37538 KB</div></div>
+<div class="tile"><div class="ok">Файл 275</div><div class="muted">ID: fs00275</div><div class="muted">Размер: 37675 KB</div></div>
+<div class="tile"><div class="ok">Файл 276</div><div class="muted">ID: fs00276</div><div class="muted">Размер: 37812 KB</div></div>
+<div class="tile"><div class="ok">Файл 277</div><div class="muted">ID: fs00277</div><div class="muted">Размер: 37949 KB</div></div>
+<div class="tile"><div class="ok">Файл 278</div><div class="muted">ID: fs00278</div><div class="muted">Размер: 38086 KB</div></div>
+<div class="tile"><div class="ok">Файл 279</div><div class="muted">ID: fs00279</div><div class="muted">Размер: 38223 KB</div></div>
+<div class="tile"><div class="ok">Файл 280</div><div class="muted">ID: fs00280</div><div class="muted">Размер: 38360 KB</div></div>
+<div class="tile"><div class="ok">Файл 281</div><div class="muted">ID: fs00281</div><div class="muted">Размер: 38497 KB</div></div>
+<div class="tile"><div class="ok">Файл 282</div><div class="muted">ID: fs00282</div><div class="muted">Размер: 38634 KB</div></div>
+<div class="tile"><div class="ok">Файл 283</div><div class="muted">ID: fs00283</div><div class="muted">Размер: 38771 KB</div></div>
+<div class="tile"><div class="ok">Файл 284</div><div class="muted">ID: fs00284</div><div class="muted">Размер: 38908 KB</div></div>
+<div class="tile"><div class="ok">Файл 285</div><div class="muted">ID: fs00285</div><div class="muted">Размер: 39045 KB</div></div>
+<div class="tile"><div class="ok">Файл 286</div><div class="muted">ID: fs00286</div><div class="muted">Размер: 39182 KB</div></div>
+<div class="tile"><div class="ok">Файл 287</div><div class="muted">ID: fs00287</div><div class="muted">Размер: 39319 KB</div></div>
+<div class="tile"><div class="ok">Файл 288</div><div class="muted">ID: fs00288</div><div class="muted">Размер: 39456 KB</div></div>
+<div class="tile"><div class="ok">Файл 289</div><div class="muted">ID: fs00289</div><div class="muted">Размер: 39593 KB</div></div>
+<div class="tile"><div class="ok">Файл 290</div><div class="muted">ID: fs00290</div><div class="muted">Размер: 39730 KB</div></div>
+<div class="tile"><div class="ok">Файл 291</div><div class="muted">ID: fs00291</div><div class="muted">Размер: 39867 KB</div></div>
+<div class="tile"><div class="ok">Файл 292</div><div class="muted">ID: fs00292</div><div class="muted">Размер: 40004 KB</div></div>
+<div class="tile"><div class="ok">Файл 293</div><div class="muted">ID: fs00293</div><div class="muted">Размер: 40141 KB</div></div>
+<div class="tile"><div class="ok">Файл 294</div><div class="muted">ID: fs00294</div><div class="muted">Размер: 40278 KB</div></div>
+<div class="tile"><div class="ok">Файл 295</div><div class="muted">ID: fs00295</div><div class="muted">Размер: 40415 KB</div></div>
+<div class="tile"><div class="ok">Файл 296</div><div class="muted">ID: fs00296</div><div class="muted">Размер: 40552 KB</div></div>
+<div class="tile"><div class="ok">Файл 297</div><div class="muted">ID: fs00297</div><div class="muted">Размер: 40689 KB</div></div>
+<div class="tile"><div class="ok">Файл 298</div><div class="muted">ID: fs00298</div><div class="muted">Размер: 40826 KB</div></div>
+<div class="tile"><div class="ok">Файл 299</div><div class="muted">ID: fs00299</div><div class="muted">Размер: 40963 KB</div></div>
+<div class="tile"><div class="ok">Файл 300</div><div class="muted">ID: fs00300</div><div class="muted">Размер: 41100 KB</div></div>
+</div></div>
+</div><script>
 async function api(u,o){const r=await fetch(u,o);return r.json()}
-document.getElementById('up').onclick=async()=>{
- const f=document.getElementById('file').files[0];if(!f){document.getElementById('upres').textContent='Выбери файл';return}
- document.getElementById('upres').textContent='Загружаю...';
- const fd=new FormData();fd.append('file',f);
- try{const d=await api('#',{method:'POST',body:fd});
-  document.getElementById('upres').innerHTML='ID: <code>'+d.id+'</code> · <a href="/file/'+d.id+'">ссылка</a>';
- }catch(e){document.getElementById('upres').textContent='Ошибка: '+e.message}
-};
-document.getElementById('find').onclick=async()=>{
- let id=document.getElementById('fid').value.trim();
- id=id.split('/').pop();
- if(!id){document.getElementById('info').textContent='Введи ID';return}
- const d=await api('https://api.github.com/repos/tprimeluc/murzila-fs/contents/+encodeURIComponent(id));
- if(d.error){document.getElementById('info').innerHTML='<div class="err">'+d.error+'</div>';return}
- document.getElementById('info').innerHTML='<div class="box"><b>'+d.name+'</b><br><span class="muted">'+d.size+' байт · '+d.date+'</span>'+
- '<br>SHA256: <code>'+d.sha256+'</code><br><a href="'+d.vt+'" target="_blank">Проверить на VirusTotal</a></div>';
-};
+document.getElementById('up').onclick=async()=>{const f=document.getElementById('file').files[0];if(!f){document.getElementById('upres').textContent='Выбери файл';return}
+ document.getElementById('upres').textContent='Загружаю...';const fd=new FormData();fd.append('file',f);
+ try{const d=await api('/fs/upload',{method:'POST',body:fd});document.getElementById('upres').innerHTML='ID: <code>'+d.id+'</code> · <a href="/file/'+d.id+'">ссылка</a>'}catch(e){document.getElementById('upres').textContent='Ошибка: '+e.message}};
+document.getElementById('find').onclick=async()=>{let id=document.getElementById('fid').value.trim().split('/').pop();if(!id)return;
+ const d=await api('/api/fs/'+encodeURIComponent(id));if(d.error){document.getElementById('info').innerHTML='<div class="err">'+d.error+'</div>';return}
+ document.getElementById('info').innerHTML='<div class="box"><b>'+d.name+'</b><br><span class="muted">'+d.size+' байт · '+d.date+'</span><br>SHA256: <code>'+d.sha256+'</code><br><a href="'+d.vt+'" target="_blank">Проверить на VirusTotal</a></div>'};
 </script></body></html>
