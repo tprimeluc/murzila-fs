@@ -1,5 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Murzila FS — файлообменник</title><style>
+/* мобильная версия */
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#07070c;color:#f4f4f9;font-family:'Segoe UI',system-ui,sans-serif;padding:26px 18px}
 .wrap{max-width:1000px;margin:auto}h1{font-size:28px;margin:0}.tag{color:#9c9cb2;margin:5px 0 22px}
 .card{background:#101017;border:1px solid #262636;border-radius:18px;padding:22px;margin-bottom:16px}
@@ -10,6 +11,19 @@ a{color:#4da3ff}code{word-break:break-all;color:#22c55e}.muted{color:#9c9cb2}.ok
 details{border-bottom:1px solid #262636;padding:10px 0}summary{cursor:pointer;font-weight:600}
 .faq{max-height:520px;overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .tile{background:#0d0d14;border:1px solid #262636;border-radius:12px;padding:14px}
+
+  @media(max-width:640px){
+    body{padding:16px 12px}
+    h1{font-size:24px}
+    .tag{font-size:14px}
+    .card{padding:16px;border-radius:14px}
+    .row{flex-direction:column}
+    .row input{min-width:0;width:100%}
+    .row button{width:100%}
+    .grid{grid-template-columns:1fr}
+    .box{padding:13px}
+    .faq{max-height:none}
+  }
 </style></head><body><div class="wrap">
 <h1>Murzila FS</h1><div class="tag">Файлообменник · murzila-fs/file/{id} · проверка VirusTotal</div>
 <div class="card"><h2 style="margin:0 0 8px;font-size:19px">Загрузить файл</h2>
