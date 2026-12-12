@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murzila FS</title><style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#07070c;color:#f4f4f9;font-family:'Segoe UI',system-ui,sans-serif;padding:26px 18px}
+.wrap{max-width:920px;margin:auto}
+h1{font-size:26px;margin:0}.tag{color:#9c9cb2;margin:5px 0 22px}
+.card{background:#101017;border:1px solid #262636;border-radius:18px;padding:22px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{background:#0b0d14;color:#f4f4f9;border:1px solid #303b52;border-radius:10px;padding:11px 14px;flex:1;min-width:220px}
+button{background:#4da3ff;color:#07101c;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+.ok{color:#22c55e}.err{color:#ff6b6b}.muted{color:#9c9cb2}
+a{color:#4da3ff}.box{background:#0d0d14;border:1px solid #262636;border-radius:12px;padding:16px;margin-top:12px}
+code{word-break:break-all;color:#22c55e}
+</style></head><body><div class="wrap">
+<h1>Murzila FS</h1><div class="tag">Файлообменник · murzila-fs/file/{id} · проверка VirusTotal</div>
+<div class="card"><h2 style="margin:0 0 8px;font-size:19px">Загрузить файл</h2>
+<div class="row"><input type="file" id="file"><button id="up">Загрузить</button></div>
+<div id="upres" class="muted" style="margin-top:10px"></div></div>
+<div class="card"><h2 style="margin:0 0 8px;font-size:19px">Найти файл по ID</h2>
+<div class="row"><input id="fid" placeholder="murzila-fs/file/ID"><button id="find">Проверить</button></div>
+<div id="info"></div></div>
+</div>
+<script>
+async function api(u,o){const r=await fetch(u,o);return r.json()}
+document.getElementById('up').onclick=async()=>{
+ const f=document.getElementById('file').files[0];if(!f){document.getElementById('upres').textContent='Выбери файл';return}
+ document.getElementById('upres').textContent='Загружаю...';
+ const fd=new FormData();fd.append('file',f);
+ try{const d=await api('#',{method:'POST',body:fd});
+  document.getElementById('upres').innerHTML='ID: <code>'+d.id+'</code> · <a href="/file/'+d.id+'">ссылка</a>';
+ }catch(e){document.getElementById('upres').textContent='Ошибка: '+e.message}
+};
+document.getElementById('find').onclick=async()=>{
+ let id=document.getElementById('fid').value.trim();
+ id=id.split('/').pop();
+ if(!id){document.getElementById('info').textContent='Введи ID';return}
+ const d=await api('https://api.github.com/repos/tprimeluc/murzila-fs/contents/+encodeURIComponent(id));
+ if(d.error){document.getElementById('info').innerHTML='<div class="err">'+d.error+'</div>';return}
+ document.getElementById('info').innerHTML='<div class="box"><b>'+d.name+'</b><br><span class="muted">'+d.size+' байт · '+d.date+'</span>'+
+ '<br>SHA256: <code>'+d.sha256+'</code><br><a href="'+d.vt+'" target="_blank">Проверить на VirusTotal</a></div>';
+};
+</script></body></html>
