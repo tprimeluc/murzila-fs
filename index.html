@@ -2610,7 +2610,7 @@ function validId(id){return /^[a-zA-Z0-9]{6,64}$/.test(id)}
 // 12) получение ID из URL
 function idFromUrl(){return location.pathname.split('/').filter(Boolean).pop()||''}
 // 13)звонок на сервис (health)
-async function health(){try{const r=await fetch('https://murzila-fs.loca.lt/api/health');return await r.json()}catch{return {status:'offline'}}}
+async function health(){try{const r=await fetch('/api/health');return await r.json()}catch{return {status:'offline'}}}
 // 14) checksum отображение
 function showHash(h){return h?h.slice(0,12)+'…'+h.slice(-8):'—'}
 // 15) генератор случайного ID (локальный предпросмотр)
