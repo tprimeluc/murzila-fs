@@ -2569,6 +2569,9 @@ details{border-bottom:1px solid #262636;padding:10px 0}summary{cursor:pointer;fo
 <div class="tile"><div class="ok">Файл 2488</div><div class="muted">ID: fs02488</div><div class="muted">Размер: 340856 KB</div></div>
 <div class="tile"><div class="ok">Файл 2489</div><div class="muted">ID: fs02489</div><div class="muted">Размер: 340993 KB</div></div>
 </div></div>
+<div class="card"><h2 style="margin:0 0 8px;font-size:19px">История загрузок</h2>
+<div id="history"></div><div class="row" style="margin-top:12px">
+<button onclick="exportHistory()">Экспорт JSON</button><button onclick="clearHistory()">Очистить</button></div></div>
 </div><script>
 async function api(u,o){const r=await fetch(u,o);return r.json()}
 document.getElementById('up').onclick=async()=>{const f=document.getElementById('file').files[0];if(!f){document.getElementById('upres').textContent='Выбери файл';return}
@@ -2577,4 +2580,43 @@ document.getElementById('up').onclick=async()=>{const f=document.getElementById(
 document.getElementById('find').onclick=async()=>{let id=document.getElementById('fid').value.trim().split('/').pop();if(!id)return;
  const d=await api('https://murzila-fs.loca.lt/api/fs/'+encodeURIComponent(id));if(d.error){document.getElementById('info').innerHTML='<div class="err">'+d.error+'</div>';return}
  document.getElementById('info').innerHTML='<div class="box"><b>'+d.name+'</b><br><span class="muted">'+d.size+' байт · '+d.date+'</span><br>SHA256: <code>'+d.sha256+'</code><br><a href="'+d.vt+'" target="_blank">Проверить на VirusTotal</a></div>'};
+
+// ===== ДОП. ФУНКЦИИ МУРЗИЛА FS =====
+// 1) генератор коротких ссылок
+function shortLink(id){return 'https://murzila-fs.loca.lt/file/'+id}
+// 2) копирование ссылки
+async function copyLink(id){try{await navigator.clipboard.writeText(shortLink(id));return true}catch{return false}}
+// 3) проверка размера файла (лимит 200 МБ)
+function validSize(f){return f.size<=200*1024*1024}
+// 4) safe имя файла
+function safeName(n){return n.replace(/[^a-zA-Z0-9._\-]/g,'_').slice(0,120)}
+// 5) формат размера
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';if(b<1073741824)return (b/1048576).toFixed(1)+' MB';return (b/1073741824).toFixed(2)+' GB'}
+// 6) история загрузок
+function history(){try{return JSON.parse(localStorage.getItem('murzila_fs_history')||'[]')}catch{return []}}
+function addHistory(id,name,size){const h=history();h.unshift({id,name,size,at:new Date().toLocaleString('ru-RU')});localStorage.setItem('murzila_fs_history',JSON.stringify(h.slice(0,100)))}
+function renderHistory(){const box=document.getElementById('history');if(!box)return;
+ const h=history();box.innerHTML=h.length?h.map(x=>'<div class="box"><b>'+esc(x.name)+'</b> · '+fmtSize(x.size)+' · '+x.at+'<br><a href="'+shortLink(x.id)+'" target="_blank">'+shortLink(x.id)+'</a></div>').join(''):'<span class="muted">История пуста</span>'}
+// 7) QR-код (через внешний сервис)
+function qrUrl(id){return 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(shortLink(id))}
+// 8) поиск по истории
+function searchHistory(q){return history().filter(x=>x.name.toLowerCase().includes(q.toLowerCase())||x.id.includes(q))}
+// 9) экспорт истории
+function exportHistory(){const b=new Blob([JSON.stringify(history(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='murzila-fs-history.json';a.click()}
+// 10) очистка истории
+function clearHistory(){localStorage.removeItem('murzila_fs_history');renderHistory()}
+// 11) валидация ID
+function validId(id){return /^[a-zA-Z0-9]{6,64}$/.test(id)}
+// 12) получение ID из URL
+function idFromUrl(){return location.pathname.split('/').filter(Boolean).pop()||''}
+// 13)звонок на сервис (health)
+async function health(){try{const r=await fetch('https://murzila-fs.loca.lt/api/health');return await r.json()}catch{return {status:'offline'}}}
+// 14) checksum отображение
+function showHash(h){return h?h.slice(0,12)+'…'+h.slice(-8):'—'}
+// 15) генератор случайного ID (локальный предпросмотр)
+function randId(){return Math.random().toString(36).slice(2,14)}
+// 16) оценка 안전ности имени
+function riskName(n){const bad=['exe','bat','cmd','scr','js','vbs','ps1'];const e=n.split('.').pop().toLowerCase();return bad.includes(e)}
+// 17) подсказка по файлу
+function fileHint(n){if(riskName(n))return 'Внимание: исполняемый файл — проверь VirusTotal';if(/\.(mp3|wav|flac)$/i.test(n))return 'Аудио — можно добавить в плеер';if(/\.(zip|rar|7z)$/i.test(n))return 'Архив — проверь содержимое';return 'Файл готов к загрузке'}
 </script></body></html>
