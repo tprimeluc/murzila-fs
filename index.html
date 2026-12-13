@@ -2587,17 +2587,51 @@ details{border-bottom:1px solid #262636;padding:10px 0}summary{cursor:pointer;fo
 <div id="history"></div><div class="row" style="margin-top:12px">
 <button onclick="exportHistory()">Экспорт JSON</button><button onclick="clearHistory()">Очистить</button></div></div>
 </div><script>
-async function api(u,o){const r=await fetch(u,o);return r.json()}
-document.getElementById('up').onclick=async()=>{const f=document.getElementById('file').files[0];if(!f){document.getElementById('upres').textContent='Выбери файл';return}
- document.getElementById('upres').textContent='Загружаю...';const fd=new FormData();fd.append('file',f);
- try{const d=await api('/fs/upload',{method:'POST',body:fd});document.getElementById('upres').innerHTML='ID: <code>'+d.id+'</code> · <a href="/file/'+d.id+'">ссылка</a>'}catch(e){document.getElementById('upres').textContent='Ошибка: '+e.message}};
-document.getElementById('find').onclick=async()=>{let id=document.getElementById('fid').value.trim().split('/').pop();if(!id)return;
- const d=await api('/api/fs/'+encodeURIComponent(id));if(d.error){document.getElementById('info').innerHTML='<div class="err">'+d.error+'</div>';return}
- document.getElementById('info').innerHTML='<div class="box"><b>'+d.name+'</b><br><span class="muted">'+d.size+' байт · '+d.date+'</span><br>SHA256: <code>'+d.sha256+'</code><br><a href="'+d.vt+'" target="_blank">Проверить на VirusTotal</a></div>'};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const FS_LOCAL='http://127.0.0.1:6001';
+const FS_RENDER='https://murzila-music.onrender.com';
+const FS_IS_LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||location.port==='6001';
+async function fsLocalAlive(){try{const c=new AbortController();const t=setTimeout(()=>c.abort(),1200);const r=await fetch(FS_LOCAL+'/api/health',{signal:c.signal,cache:'no-store'});clearTimeout(t);return r.ok}catch{return false}}
+async function api(u,o){const r=await fetch(u,o);const text=await r.text();let d=null;try{d=JSON.parse(text)}catch{throw new Error('сервер вернул не JSON — проверьте, что Murzila запущена')}if(!r.ok)throw new Error(d.error||('ошибка '+r.status));return d}
+function fileLink(id){return FS_IS_LOCAL?('/file/'+id):(FS_RENDER+'/s/'+id)}
+document.getElementById('up').onclick=async()=>{
+  const f=document.getElementById('file').files[0];const box=document.getElementById('upres');
+  if(!f){box.textContent='Выберите файл';return}
+  if(f.size>200*1024*1024){box.innerHTML='<span class="err">Максимальный размер — 200 МБ.</span>';return}
+  box.textContent='Загружаю...';const fd=new FormData();fd.append('file',f);
+  try{
+    let url='';
+    if(await fsLocalAlive()){
+      const d=await api(FS_LOCAL+'/fs/upload',{method:'POST',body:fd});url=FS_LOCAL+'/file/'+d.id;
+      addHistory(d.id,f.name,f.size);renderHistory();
+    }else{
+      const token=localStorage.getItem('murzila_token_v1')||'';
+      if(!token)throw new Error('Войдите в Murzila Music на этом сайте — без аккаунта загрузка недоступна.');
+      const r=await fetch(FS_RENDER+'/api/filesharing/upload',{method:'POST',headers:{Authorization:'Bearer '+token},body:fd});
+      const txt=await r.text();let d={};try{d=JSON.parse(txt)}catch{throw new Error('сервер вернул не JSON')}
+      if(!r.ok)throw new Error(d.error||('ошибка '+r.status));
+      url=FS_RENDER+d.url;addHistory(d.id,f.name,f.size);renderHistory();
+    }
+    box.innerHTML='Готово. ID: <code>'+url.split('/').pop()+'</code> · <a href="'+url+'" target="_blank">открыть ссылку</a>';
+  }catch(e){box.innerHTML='<span class="err">Ошибка: '+e.message+'</span>'}
+};
+document.getElementById('find').onclick=async()=>{
+  const raw=document.getElementById('fid').value.trim();const id=raw.split('/').pop();if(!id)return;
+  const box=document.getElementById('info');
+  if(!/^[a-zA-Z0-9]{6,64}$/.test(id)){box.innerHTML='<div class="err">Некорректный ID.</div>';return}
+  try{
+    if(await fsLocalAlive()){
+      const d=await api(FS_LOCAL+'/api/fs/'+encodeURIComponent(id));
+      box.innerHTML='<div class="box"><b>'+d.name+'</b><br><span class="muted">'+d.size+' байт · '+d.date+'</span><br>SHA256: <code>'+d.sha256+'</code><br><a href="'+d.vt+'" target="_blank">проверить на VirusTotal</a><br><a href="'+FS_LOCAL+'/file/'+id+'" target="_blank">скачать</a></div>';
+    }else{
+      box.innerHTML='<div class="box"><a href="'+FS_RENDER+'/s/'+id+'" target="_blank">Открыть файл '+id+'</a><br><span class="muted">Проверка метаданных доступна при запущенной Murzila на компьютере.</span></div>';
+    }
+  }catch(e){box.innerHTML='<div class="err">'+e.message+'</div>'}
+};
 
 // ===== ДОП. ФУНКЦИИ МУРЗИЛА FS =====
 // 1) генератор коротких ссылок
-function shortLink(id){return '/file/'+id}
+function shortLink(id){return fileLink(id)}
 // 2) копирование ссылки
 async function copyLink(id){try{await navigator.clipboard.writeText(shortLink(id));return true}catch{return false}}
 // 3) проверка размера файла (лимит 200 МБ)
